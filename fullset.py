@@ -126,6 +126,7 @@ lrclf.fit(X_train_vec_tf, y_train)
 
 y_pred = lrclf.predict(X_test_vec_tf)
 accuracy_stop_log_tf = accuracy_score(y_test, y_pred)
+print("Accuracy: ", accuracy_stop_log_tf)
 lr_cm = confusion_matrix(y_test, y_pred)
 plt.figure(figsize=(5, 3))
 sns.heatmap(lr_cm, annot=True, fmt='d', cmap='Blues')
@@ -207,7 +208,7 @@ accuracy_noun_naive_tf, cm_noun_naive_tf = model_run('nb', X_train_noun_tf, y_tr
 accuracy_noun_log_tf, cm_noun_log_tf = model_run('lr', X_train_noun_tf, y_train, X_test_noun_tf, y_test)
 
 accuracy_noun_naive_tfidf, cm_noun_naive_tfidf = model_run('nb', X_train_noun_tfidf, y_train, X_test_noun_tfidf, y_test)
-accuracy_noun_log_tfidf, cm_noun_log_tfidf = model_run('lr', X_train_noun_tfidf, y_train, X_test_noun_adj_tf, y_test)
+accuracy_noun_log_tfidf, cm_noun_log_tfidf = model_run('lr', X_train_noun_tfidf, y_train, X_test_noun_tfidf, y_test)
 
 accuracy_noun_adj_naive_tf, cm_noun_adj_naive_tf = model_run('nb', X_train_noun_adj_tf, y_train, X_test_noun_adj_tf, y_test)
 accuracy_noun_adj_log_tf, cm_noun_adj_log_tf = model_run('lr', X_train_noun_adj_tf, y_train, X_test_noun_adj_tf, y_test)
@@ -216,7 +217,7 @@ accuracy_noun_adj_naive_tfidf, cm_noun_adj_naive_tfidf = model_run('nb', X_train
 accuracy_noun_adj_log_tfidf, cm_noun_adj_log_tfidf = model_run('lr', X_train_noun_adj_tfidf, y_train, X_test_noun_adj_tfidf, y_test)
 
 x = PrettyTable()
-x.field_names = ['Vectorizer', 'Filtering', 'Accuracy']
+x.field_names = ['Vectorizer', 'Filtering', 'Model','Accuracy']
 x.add_row(['TF', 'stop_words', 'Naive Bayes', accuracy_stop_naive_tf])
 x.add_row(['TF', 'stop_words', 'Logistic Regression', accuracy_stop_log_tf])
 x.add_row(['TFIDF', 'stop_words', 'Naive Bayes', accuracy_stop_naive_tfidf])
