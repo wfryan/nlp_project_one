@@ -49,20 +49,20 @@ def frequency(data, top_num=100):
     data['clean_tmp'] = data['clean_text'].apply(lambda x: str(x).split())
     top = Counter([word for sublist in data['clean_tmp'] for word in sublist])
     tmp = pd.DataFrame(top.most_common(top_num), columns=['word', 'frequency'])
-    tmp.style.background_gradient(cmap='Blues')
+    #tmp.style.background_gradient(cmap='Blues')
     return tmp
 
 noun_tags = ['NN', 'NNS', 'NNP', 'NNPS']
 noun_adj_tags = ['NN', 'NNS', 'NNP', 'NNPS', 'JJ', 'JJR', 'JJS']
 
 
-trueData = pd.read_csv("D:/Docs/Development/NLP/Assignment_One/nlp_assignmet_one/archive/true.csv")
+trueData = pd.read_csv("archive/true.csv")
 trueData['label'] = 1
 #trueData['clean_text'] = trueData['text'].apply(preprocess)
 trueSample = trueData[:int(len(trueData) * 0.1)]
 trueSample['clean_text'] = trueSample['text'].apply(preprocess)
 
-fakeData = pd.read_csv("D:/Docs/Development/NLP/Assignment_One/nlp_assignmet_one/archive/fake.csv")
+fakeData = pd.read_csv("archive/fake.csv")
 fakeData['label'] = 0
 fakeSample = fakeData[:int(len(fakeData) * 0.1)]
 fakeSample['clean_text'] = fakeSample['text'].apply(preprocess)
@@ -132,6 +132,7 @@ lrclf.fit(X_train_vec_tf, y_train)
 
 y_pred = lrclf.predict(X_test_vec_tf)
 accuracy_stop_log_tf = accuracy_score(y_test, y_pred)
+print("Accuracy: ", accuracy_stop_log_tf)
 lr_cm = confusion_matrix(y_test, y_pred)
 plt.figure(figsize=(5, 3))
 sns.heatmap(lr_cm, annot=True, fmt='d', cmap='Blues')
@@ -191,7 +192,7 @@ def model_run(model, X_train, y_train, X_test, y_test):
         clf = LogisticRegression(penalty='l2', max_iter=1000)
     
     clf.fit(X_train, y_train)
-    y_pred = model.predict(X_test)
+    y_pred = clf.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
     cm = confusion_matrix(y_test, y_pred)
     return accuracy, cm
@@ -213,7 +214,7 @@ accuracy_noun_naive_tf, cm_noun_naive_tf = model_run('nb', X_train_noun_tf, y_tr
 accuracy_noun_log_tf, cm_noun_log_tf = model_run('lr', X_train_noun_tf, y_train, X_test_noun_tf, y_test)
 
 accuracy_noun_naive_tfidf, cm_noun_naive_tfidf = model_run('nb', X_train_noun_tfidf, y_train, X_test_noun_tfidf, y_test)
-accuracy_noun_log_tfidf, cm_noun_log_tfidf = model_run('lr', X_train_noun_tfidf, y_train, X_test_noun_adj_tf, y_test)
+accuracy_noun_log_tfidf, cm_noun_log_tfidf = model_run('lr', X_train_noun_tfidf, y_train, X_test_noun_tfidf, y_test)
 
 accuracy_noun_adj_naive_tf, cm_noun_adj_naive_tf = model_run('nb', X_train_noun_adj_tf, y_train, X_test_noun_adj_tf, y_test)
 accuracy_noun_adj_log_tf, cm_noun_adj_log_tf = model_run('lr', X_train_noun_adj_tf, y_train, X_test_noun_adj_tf, y_test)
@@ -222,7 +223,7 @@ accuracy_noun_adj_naive_tfidf, cm_noun_adj_naive_tfidf = model_run('nb', X_train
 accuracy_noun_adj_log_tfidf, cm_noun_adj_log_tfidf = model_run('lr', X_train_noun_adj_tfidf, y_train, X_test_noun_adj_tfidf, y_test)
 
 x = PrettyTable()
-x.field_names = ['Vectorizer', 'Filtering', 'Accuracy']
+x.field_names = ['Vectorizer', 'Filtering', 'Model', 'Accuracy']
 x.add_row(['TF', 'stop_words', 'Naive Bayes', accuracy_stop_naive_tf])
 x.add_row(['TF', 'stop_words', 'Logistic Regression', accuracy_stop_log_tf])
 x.add_row(['TFIDF', 'stop_words', 'Naive Bayes', accuracy_stop_naive_tfidf])
